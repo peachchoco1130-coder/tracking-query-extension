@@ -1,0 +1,14 @@
+{
+  "app_id": "demo-app",
+  "table": "analytics.product_events",
+  "article_type_map": {},
+  "url_to_sheet": [],
+  "scenarios": [
+    {
+      "id": "demo_engagement",
+      "name": "Demo engagement",
+      "desc": "Synthetic UV/PV example",
+      "where": { "event_category": "demo_page" }
+    }
+  ]
+}

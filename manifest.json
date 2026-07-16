@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Tracking Query Concept",
+  "version": "0.2.0",
+  "description": "A privacy-safe concept for querying product events from page elements.",
+  "action": {
+    "default_title": "Tracking Query Concept"
+  },
+  "side_panel": {
+    "default_path": "panel/panel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "sidePanel"
+  ],
+  "host_permissions": ["https://example.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://example.com/*"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["panel/*", "lib/*", "presets/*"],
+      "matches": ["https://example.com/*"]
+    }
+  ]
+}

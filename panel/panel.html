@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Tracking Query Concept</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hdr">
+      <div class="hdr-title">
+        <span class="dot"></span>
+        <span>Tracking Query Concept</span>
+        <span class="hdr-link" title="Synthetic demo event dictionary">Demo</span>
+      </div>
+      <div class="hdr-sub muted" id="dictStatus">字典加载中…</div>
+    </header>
+
+    <section class="card">
+      <div class="card-title">找事件</div>
+      <div class="finder">
+        <input type="text" id="searchInput" placeholder="搜索按钮名 / label / 中英文均可" autocomplete="off" />
+        <select id="scenarioSelect" title="内容运营 5 类预设场景">
+          <option value="">场景 ▾</option>
+        </select>
+        <button id="btnPick" class="btn-primary" title="到页面上点选">🎯 选</button>
+      </div>
+      <div id="finderState" class="muted small">支持关键词搜索或到页面选元素。选元素后会智能匹配候选事件。</div>
+      <details id="fingerprintBox" class="fp-box hidden">
+        <summary class="muted small">🔍 查看抓到的指纹（调试用）</summary>
+        <pre id="fingerprintDump" class="sql"></pre>
+      </details>
+      <div id="candidates" class="candidates"></div>
+    </section>
+
+    <section class="card hidden" id="querySection">
+      <div class="card-title">查询设置</div>
+      <div class="selected-event">
+        <div class="cn" id="selEvtCn">-</div>
+        <div class="en" id="selEvtEn">-</div>
+        <div class="pills">
+          <span class="pill" id="selEvtAction"></span>
+          <span class="pill sheet" id="selEvtSheet"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>时间范围</label>
+        <select id="timePreset"></select>
+      </div>
+      <div class="field hidden" id="customRangeField">
+        <label>自定义</label>
+        <div class="row">
+          <input type="date" id="customStart" />
+          <span class="muted">→</span>
+          <input type="date" id="customEnd" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>指标</label>
+        <select id="metricPreset"></select>
+      </div>
+
+      <div class="field" id="articleTypeField">
+        <label>文章类型（可选）</label>
+        <select id="articleType">
+          <option value="">全部</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="btnRun" class="btn-primary">跑</button>
+        <button id="btnCancel" class="btn-ghost hidden">取消</button>
+        <button id="btnCopySql" class="btn-ghost">复制 SQL</button>
+        <button id="btnResetEvent" class="btn-ghost">换事件</button>
+      </div>
+
+      <div id="runHint" class="running-hint hidden"></div>
+
+      <details class="sql-details">
+        <summary class="muted small">查看生成的 SQL</summary>
+        <pre id="sqlBox" class="sql"></pre>
+      </details>
+    </section>
+
+    <section class="card hidden" id="resultSection">
+      <div class="card-title">结果</div>
+      <div id="resultMetaBox" class="result-meta"></div>
+      <div id="resultBody"></div>
+      <div class="actions">
+        <button id="btnCopyMd" class="btn-ghost">复制 markdown</button>
+      </div>
+    </section>
+
+    <footer class="footer" id="statusBar"></footer>
+  </div>
+  <script>
+    // Catch panel.js load/runtime errors and surface them visibly (Console 可能拿不到)
+    window.addEventListener('error', (e) => {
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#ef4444;color:#fff;padding:8px 12px;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;';
+      box.textContent = `[ERR] ${e.message}\n@ ${e.filename}:${e.lineno}:${e.colno}`;
+      document.body.appendChild(box);
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#ef4444;color:#fff;padding:8px 12px;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;';
+      box.textContent = `[REJECT] ${e.reason?.message || e.reason}`;
+      document.body.appendChild(box);
+    });
+    console.log('[panel] html loaded', new Date().toISOString());
+  </script>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "events": [
+    { "event_name": "demo_bold_click", "event_category": "demo_toolbar", "event_action": "click", "event_label": "demo_toolbar_bold", "label_cn": "工具栏-加粗", "description": "Synthetic example event" },
+    { "event_name": "demo_undo_click", "event_category": "demo_toolbar", "event_action": "click", "event_label": "demo_toolbar_undo", "label_cn": "工具栏-撤销", "description": "Synthetic example event" },
+    { "event_name": "demo_image_click", "event_category": "demo_toolbar", "event_action": "click", "event_label": "demo_toolbar_image", "label_cn": "工具栏-插入图片", "description": "Synthetic example event" }
+  ]
+}
